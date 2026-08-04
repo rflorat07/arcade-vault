@@ -14,3 +14,12 @@ https://github.com/Klerith/fernando-skills
 ```bash
 npx skills@latest add Klerith/fernando-skills
 ```
+
+## Commands
+
+```bash
+npm run dev      # start dev server (Next.js, with Turbopack unless configured otherwise)
+npm run build    # production build
+npm run start    # run the production build
+npm run lint     # eslint (flat config, eslint-config-next core-web-vitals + typescript)
+```

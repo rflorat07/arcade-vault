@@ -20,16 +20,12 @@ npx skills@latest add Klerith/fernando-skills
 
 Prefer using these skills (if installed) for planning and implementing new features rather than jumping straight to ad-hoc changes.
 
-## Commands
-
-```bash
-npm run dev      # start dev server (Next.js, with Turbopack unless configured otherwise)
-npm run build    # production build
-npm run start    # run the production build
-npm run lint     # eslint (flat config, eslint-config-next core-web-vitals + typescript)
-```
-
 There is no test runner configured yet.
+
+
+## Skills
+
+Always use /frontend-design to design the user interface.
 
 ## Architecture notes
 
