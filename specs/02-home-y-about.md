@@ -1,6 +1,6 @@
 # SPEC 02 — Home (landing) y Acerca de
 
-> **Status:** Approved
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-08-04
 > **Objective:** Convertir la ruta raíz en una landing "Home" y añadir una pantalla "Acerca de" con formulario de contacto mock, migrando `references/templates/home-about/` (`home.jsx`, `about.jsx`, `nav.jsx`, `styles.css`) a Next.js y reubicando la Biblioteca actual a `/biblioteca`.
@@ -53,15 +53,15 @@ No se introducen estructuras de datos nuevas. Home reutiliza `Game` y `GAMES` de
 
 ## Acceptance criteria
 
-- [ ] `/` muestra la landing Home completa (hero, why, preview de juegos, stats, actividad en vivo, precios, CTA final) con las animaciones de scroll-reveal funcionando.
-- [ ] `/biblioteca` muestra exactamente lo que antes mostraba `/` (búsqueda, chips, grid de tarjetas con tilt).
-- [ ] `/acerca-de` muestra la misión, los highlights y el formulario de contacto; enviar el formulario vacío dispara el shake sin avanzar; completarlo muestra el panel de éxito tipo terminal con el nombre ingresado en mayúsculas.
-- [ ] El nav (desktop y móvil) muestra los cuatro enlaces (Inicio, Biblioteca, Salón de la Fama, Acerca de) y resalta como activo el que corresponde a la ruta actual.
-- [ ] Los CTAs de Home navegan correctamente: "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS" e "INSERTAR MONEDA" → `/biblioteca`; "CREAR CUENTA" y "EMPEZAR GRATIS" → `/login`; "VER SALÓN" → `/salon-de-la-fama`; cada mini-card de juego → `/juegos/[id]` del juego correspondiente.
-- [ ] Tras iniciar sesión o entrar como invitado en `/login`, se redirige a `/biblioteca`.
-- [ ] "VOLVER AL VAULT" (detalle de juego) y "VOLVER A LA BIBLIOTECA" (salón de la fama) navegan a `/biblioteca`.
-- [ ] El sitio es responsive en Home y Acerca de (viewport móvil), incluyendo el menú hamburguesa ya existente.
-- [ ] No hay clases CSS duplicadas entre `app/globals.css` y las nuevas reglas migradas (en particular `.fade-in`).
+- [x] `/` muestra la landing Home completa (hero, why, preview de juegos, stats, actividad en vivo, precios, CTA final) con las animaciones de scroll-reveal funcionando.
+- [x] `/biblioteca` muestra exactamente lo que antes mostraba `/` (búsqueda, chips, grid de tarjetas con tilt).
+- [x] `/acerca-de` muestra la misión, los highlights y el formulario de contacto; enviar el formulario vacío dispara el shake sin avanzar; completarlo muestra el panel de éxito tipo terminal con el nombre ingresado en mayúsculas.
+- [x] El nav (desktop y móvil) muestra los cuatro enlaces (Inicio, Biblioteca, Salón de la Fama, Acerca de) y resalta como activo el que corresponde a la ruta actual.
+- [x] Los CTAs de Home navegan correctamente: "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS" e "INSERTAR MONEDA" → `/biblioteca`; "CREAR CUENTA" y "EMPEZAR GRATIS" → `/login`; "VER SALÓN" → `/salon-de-la-fama`; cada mini-card de juego → `/juegos/[id]` del juego correspondiente.
+- [x] Tras iniciar sesión o entrar como invitado en `/login`, se redirige a `/biblioteca`.
+- [x] "VOLVER AL VAULT" (detalle de juego) y "VOLVER A LA BIBLIOTECA" (salón de la fama) navegan a `/biblioteca`.
+- [x] El sitio es responsive en Home y Acerca de (viewport móvil), incluyendo el menú hamburguesa ya existente.
+- [x] No hay clases CSS duplicadas entre `app/globals.css` y las nuevas reglas migradas (en particular `.fade-in`).
 
 ## Decisions taken and discarded
 
