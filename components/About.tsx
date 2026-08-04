@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useActionState, useEffect, useState, type FormEvent } from "react";
+import { sendContactMessage, type ContactActionState } from "@/app/acerca-de/actions";
 
 function useReveal() {
   useEffect(() => {
@@ -37,17 +38,19 @@ export function About() {
   useReveal();
 
   const [form, setForm] = useState<ContactForm>({ name: "", email: "", msg: "" });
-  const [sent, setSent] = useState<string | null>(null);
   const [shake, setShake] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const initialState: ContactActionState = { status: "idle" };
+  const [state, formAction, pending] = useActionState(sendContactMessage, initialState);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.msg.trim()) {
+      e.preventDefault();
       setShake(true);
       setTimeout(() => setShake(false), 400);
       return;
     }
-    setSent(form.name.trim());
+    setDismissed(false);
   };
 
   return (
@@ -109,12 +112,17 @@ export function About() {
             </div>
           </div>
 
-          <form className={"contact-form" + (shake ? " shake" : "")} onSubmit={onSubmit}>
-            {!sent ? (
+          <form
+            className={"contact-form" + (shake ? " shake" : "")}
+            action={formAction}
+            onSubmit={onSubmit}
+          >
+            {state.status !== "success" || dismissed ? (
               <>
                 <div className="field">
                   <label>NOMBRE</label>
                   <input
+                    name="name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="px_kai"
@@ -124,6 +132,7 @@ export function About() {
                   <label>CORREO ELECTRÓNICO</label>
                   <input
                     type="email"
+                    name="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="jugador@vault.gg"
@@ -133,13 +142,22 @@ export function About() {
                   <label>MENSAJE</label>
                   <textarea
                     rows={5}
+                    name="msg"
                     value={form.msg}
                     onChange={(e) => setForm({ ...form, msg: e.target.value })}
                     placeholder="Cuéntanos qué tienes en mente…"
                   />
                 </div>
-                <button className="btn xl press" type="submit" style={{ width: "100%" }}>
-                  ▶ ENVIAR MENSAJE
+                {state.status === "error" && (
+                  <p className="contact-error">{state.message}</p>
+                )}
+                <button
+                  className="btn xl press"
+                  type="submit"
+                  style={{ width: "100%" }}
+                  disabled={pending}
+                >
+                  {pending ? "ENVIANDO…" : "▶ ENVIAR MENSAJE"}
                 </button>
               </>
             ) : (
@@ -158,7 +176,8 @@ export function About() {
                   <div className="line dim">[OK] Validando contenido…</div>
                   <div className="line dim">[OK] Transmitiendo paquete…</div>
                   <div className="line success">
-                    &gt; MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS, {sent.toUpperCase()}.
+                    &gt; MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS,{" "}
+                    {(state.message ?? "").toUpperCase()}.
                     <span className="caret">_</span>
                   </div>
                   <div style={{ marginTop: 18 }}>
@@ -166,7 +185,7 @@ export function About() {
                       className="btn ghost"
                       type="button"
                       onClick={() => {
-                        setSent(null);
+                        setDismissed(true);
                         setForm({ name: "", email: "", msg: "" });
                       }}
                     >
