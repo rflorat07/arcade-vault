@@ -10,8 +10,10 @@ export function Nav() {
   const { user, signOut } = useAuth();
   const [open, setOpen] = useState(false);
 
-  const isLibraryActive = pathname === "/" || pathname.startsWith("/juegos");
+  const isHomeActive = pathname === "/";
+  const isLibraryActive = pathname === "/biblioteca" || pathname.startsWith("/juegos");
   const isHallActive = pathname === "/salon-de-la-fama";
+  const isAboutActive = pathname === "/acerca-de";
   const isAuthActive = pathname === "/login";
 
   const close = () => setOpen(false);
@@ -26,11 +28,17 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={isLibraryActive ? "active" : ""}>
+          <Link href="/" className={isHomeActive ? "active" : ""}>
+            Inicio
+          </Link>
+          <Link href="/biblioteca" className={isLibraryActive ? "active" : ""}>
             Biblioteca
           </Link>
           <Link href="/salon-de-la-fama" className={isHallActive ? "active" : ""}>
             Salón de la Fama
+          </Link>
+          <Link href="/acerca-de" className={isAboutActive ? "active" : ""}>
+            Acerca de
           </Link>
         </div>
         <div className="spacer" />
@@ -64,7 +72,10 @@ export function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
-        <Link href="/" className={isLibraryActive ? "active" : ""} onClick={close}>
+        <Link href="/" className={isHomeActive ? "active" : ""} onClick={close}>
+          Inicio
+        </Link>
+        <Link href="/biblioteca" className={isLibraryActive ? "active" : ""} onClick={close}>
           Biblioteca
         </Link>
         <Link
@@ -73,6 +84,9 @@ export function Nav() {
           onClick={close}
         >
           Salón de la Fama
+        </Link>
+        <Link href="/acerca-de" className={isAboutActive ? "active" : ""} onClick={close}>
+          Acerca de
         </Link>
         <Link href="/login" className={isAuthActive ? "active" : ""} onClick={close}>
           {user ? "Cuenta" : "Iniciar Sesión"}
