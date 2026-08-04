@@ -1,6 +1,6 @@
 # SPEC 03 — Envío real del formulario de contacto con Resend
 
-> **Status:** Approved
+> **Status:** Implementado
 > **Depends on:** SPEC 02
 > **Date:** 2026-08-04
 > **Objective:** Reemplazar el envío mock del formulario de contacto de "Acerca de" por un envío real de correo electrónico usando Resend, mediante una Server Action de Next.js.
@@ -62,15 +62,15 @@ Variables de entorno nuevas (documentadas en `.env.example`, definidas por el us
 
 ## Acceptance criteria
 
-- [ ] El paquete `resend` está en `dependencies` de `package.json`.
-- [ ] Existe `.env.example` con `RESEND_API_KEY` y `CONTACT_EMAIL` documentadas, sin valores reales.
-- [ ] Existe `app/acerca-de/actions.ts` con la Server Action `sendContactMessage` que usa el SDK de Resend.
-- [ ] Enviar el formulario con los tres campos completos y credenciales válidas envía un correo real a `CONTACT_EMAIL`, con `reply-to` igual al correo ingresado por el usuario.
-- [ ] Mientras la Server Action está en curso, el botón de envío está deshabilitado y muestra "ENVIANDO…".
-- [ ] Si el envío tiene éxito, se muestra el panel de éxito tipo terminal existente con el nombre ingresado en mayúsculas.
-- [ ] Si el envío falla, el formulario vuelve al estado editable, conserva los datos escritos por el usuario, y muestra un mensaje de error visible.
-- [ ] Enviar el formulario con algún campo vacío sigue disparando el shake y no invoca la Server Action.
-- [ ] `RESEND_API_KEY` no está hardcodeada en ningún archivo versionado; se lee solo de `process.env`.
+- [x] El paquete `resend` está en `dependencies` de `package.json`.
+- [x] Existe `.env.example` con `RESEND_API_KEY` y `CONTACT_EMAIL` documentadas, sin valores reales.
+- [x] Existe `app/acerca-de/actions.ts` con la Server Action `sendContactMessage` que usa el SDK de Resend.
+- [x] Enviar el formulario con los tres campos completos y credenciales válidas envía un correo real a `CONTACT_EMAIL`, con `reply-to` igual al correo ingresado por el usuario.
+- [x] Mientras la Server Action está en curso, el botón de envío está deshabilitado y muestra "ENVIANDO…".
+- [x] Si el envío tiene éxito, se muestra el panel de éxito tipo terminal existente con el nombre ingresado en mayúsculas.
+- [x] Si el envío falla, el formulario vuelve al estado editable, conserva los datos escritos por el usuario, y muestra un mensaje de error visible.
+- [x] Enviar el formulario con algún campo vacío sigue disparando el shake y no invoca la Server Action.
+- [x] `RESEND_API_KEY` no está hardcodeada en ningún archivo versionado; se lee solo de `process.env`.
 
 ## Decisions taken and discarded
 
