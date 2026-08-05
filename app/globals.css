@@ -870,6 +870,50 @@ a {
   filter: drop-shadow(0 0 6px rgba(0, 245, 255, 0.4));
 }
 
+.cover-tetris {
+  background: linear-gradient(180deg, #020810 0%, #041420 55%, #001c2e 100%);
+}
+.cover-tetris::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* fila casi completa: siete bloques asentados, un hueco en 40% */
+    linear-gradient(var(--cyan), var(--cyan)) 4% 78% / 9% 15% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 15% 78% / 9% 15% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) 26% 78% / 9% 15% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 48% 78% / 9% 15% no-repeat,
+    linear-gradient(var(--green), var(--green)) 59% 78% / 9% 15% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 70% 78% / 9% 15% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 81% 78% / 9% 15% no-repeat,
+    /* fila asentada de fondo */ linear-gradient(var(--magenta), var(--magenta))
+      4% 93% / 9% 14% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 15% 93% / 9% 14% no-repeat,
+    linear-gradient(var(--green), var(--green)) 26% 93% / 9% 14% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 37% 93% / 9% 14% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 48% 93% / 9% 14% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) 59% 93% / 9% 14% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 70% 93% / 9% 14% no-repeat,
+    linear-gradient(var(--green), var(--green)) 81% 93% / 9% 14% no-repeat;
+  image-rendering: pixelated;
+}
+.cover-tetris::before {
+  content: '';
+  position: absolute;
+  left: 37%;
+  top: 6%;
+  width: 9%;
+  height: 62%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 245, 255, 0.15) 55%,
+    var(--cyan) 78%,
+    var(--cyan) 100%
+  );
+  box-shadow: 0 0 14px 2px rgba(0, 245, 255, 0.55);
+}
+
 /* ===== detail screen ===== */
 .av-detail {
   display: grid;
