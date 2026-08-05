@@ -11,9 +11,11 @@ import type {
 import { saveScore } from '@/lib/games/scores';
 import { useAuth } from '@/components/AuthProvider';
 import { createAsteroidsEngine } from '@/lib/games/asteroids-engine';
+import { createTetrisEngine } from '@/lib/games/tetris-engine';
 
 const ENGINES: Record<string, GameEngineFactory> = {
   asteroids: createAsteroidsEngine,
+  tetris: createTetrisEngine,
 };
 
 export function GamePlayer({
