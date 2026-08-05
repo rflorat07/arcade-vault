@@ -1,21 +1,23 @@
-// ===== lib/games/scores.ts — persistencia de puntuación en localStorage =====
+// ===== lib/games/scores.ts — persistencia de puntuación en Supabase =====
 
-const STORAGE_KEY = 'av_scores';
+import { createClient } from '@/lib/supabase/client';
 
-export interface StoredScoreEntry {
+export interface ScoreEntry {
   game: string;
   score: number;
   name: string;
-  at: number;
 }
 
-export function saveScore(entry: StoredScoreEntry): void {
+export async function saveScore(entry: ScoreEntry): Promise<boolean> {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    const scores: StoredScoreEntry[] = stored ? JSON.parse(stored) : [];
-    scores.push(entry);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+    const supabase = createClient();
+    const { error } = await supabase.from('scores').insert({
+      game_id: entry.game,
+      name: entry.name,
+      score: entry.score,
+    });
+    return !error;
   } catch {
-    // localStorage no disponible — la puntuación no se persiste
+    return false;
   }
 }

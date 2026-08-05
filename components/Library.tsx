@@ -1,20 +1,20 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import { CATS, GAMES } from "@/lib/data";
-import { GameCard } from "@/components/GameCard";
+import { useMemo, useState } from 'react';
+import { CATS, type Game } from '@/lib/data';
+import { GameCard } from '@/components/GameCard';
 
-export function Library() {
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState("TODOS");
+export function Library({ games }: { games: Game[] }) {
+  const [q, setQ] = useState('');
+  const [cat, setCat] = useState('TODOS');
 
   const filtered = useMemo(() => {
-    return GAMES.filter(
+    return games.filter(
       (g) =>
-        (cat === "TODOS" || g.cat === cat) &&
-        g.title.toLowerCase().includes(q.toLowerCase())
+        (cat === 'TODOS' || g.cat === cat) &&
+        g.title.toLowerCase().includes(q.toLowerCase()),
     );
-  }, [q, cat]);
+  }, [games, q, cat]);
 
   return (
     <div className="fade-in">
@@ -39,7 +39,7 @@ export function Library() {
           {CATS.map((c) => (
             <button
               key={c}
-              className={"chip" + (cat === c ? " active" : "")}
+              className={'chip' + (cat === c ? ' active' : '')}
               onClick={() => setCat(c)}
               aria-pressed={cat === c}
             >
@@ -56,15 +56,19 @@ export function Library() {
         {filtered.length === 0 && (
           <div
             style={{
-              gridColumn: "1 / -1",
-              textAlign: "center",
+              gridColumn: '1 / -1',
+              textAlign: 'center',
               padding: 80,
-              color: "var(--ink-faint)",
+              color: 'var(--ink-faint)',
             }}
           >
             <div
               className="pixel"
-              style={{ fontSize: 14, color: "var(--magenta)", marginBottom: 12 }}
+              style={{
+                fontSize: 14,
+                color: 'var(--magenta)',
+                marginBottom: 12,
+              }}
             >
               NO HAY RESULTADOS
             </div>

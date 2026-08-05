@@ -215,9 +215,9 @@ function EngineGamePlayer({
                 />
                 <button
                   className="btn yellow"
-                  onClick={() => {
-                    saveScore({ game: game.id, score, name, at: Date.now() });
-                    setSaved(true);
+                  onClick={async () => {
+                    const ok = await saveScore({ game: game.id, score, name });
+                    if (ok) setSaved(true);
                   }}
                 >
                   GUARDAR PUNTUACIÓN

@@ -1,12 +1,18 @@
-import Link from "next/link";
-import type { Game, ScoreRow } from "@/lib/data";
+import Link from 'next/link';
+import type { Game, ScoreRow } from '@/lib/data';
 
-export function GameDetail({ game, scores }: { game: Game; scores: ScoreRow[] }) {
+export function GameDetail({
+  game,
+  scores,
+}: {
+  game: Game;
+  scores: ScoreRow[];
+}) {
   return (
     <div className="av-detail fade-in">
       <div>
         <div className="detail-cover">
-          <div className={"cover-bg " + game.cover} />
+          <div className={'cover-bg ' + game.cover} />
         </div>
         <div style={{ marginTop: 20 }} className="detail-info">
           <div className="detail-tags">
@@ -26,16 +32,22 @@ export function GameDetail({ game, scores }: { game: Game; scores: ScoreRow[] })
               <div className="l">Mejor global</div>
               <div
                 className="v"
-                style={{ color: "var(--magenta)", textShadow: "0 0 6px rgba(255,0,110,0.5)" }}
+                style={{
+                  color: 'var(--magenta)',
+                  textShadow: '0 0 6px rgba(255,0,110,0.5)',
+                }}
               >
-                {game.best.toLocaleString("es-ES")}
+                {game.best.toLocaleString('es-ES')}
               </div>
             </div>
             <div>
               <div className="l">Dificultad</div>
               <div
                 className="v"
-                style={{ color: "var(--yellow)", textShadow: "0 0 6px rgba(245,255,0,0.5)" }}
+                style={{
+                  color: 'var(--yellow)',
+                  textShadow: '0 0 6px rgba(245,255,0,0.5)',
+                }}
               >
                 ★ ★ ★ ☆ ☆
               </div>
@@ -55,23 +67,53 @@ export function GameDetail({ game, scores }: { game: Game; scores: ScoreRow[] })
       <aside>
         <div className="leaderboard">
           <h3>MEJORES PUNTUACIONES</h3>
-          {scores.map((r, i) => (
+          {scores.length === 0 ? (
             <div
-              key={r.name}
-              className={
-                "lb-row" + (i === 0 ? " top1" : i === 1 ? " top2" : i === 2 ? " top3" : "")
-              }
+              style={{
+                textAlign: 'center',
+                padding: '40px 16px',
+                color: 'var(--ink-faint)',
+              }}
             >
-              <div className="rk">#{String(r.rank).padStart(2, "0")}</div>
-              <div className="pl">
-                {r.name}
-                <div style={{ fontSize: 10, color: "var(--ink-faint)", letterSpacing: "0.1em" }}>
-                  {r.date}
-                </div>
+              <div
+                className="pixel"
+                style={{ fontSize: 12, color: 'var(--magenta)' }}
+              >
+                AÚN NO HAY PUNTUACIONES PARA ESTE JUEGO
               </div>
-              <div className="sc">{r.score.toLocaleString("es-ES")}</div>
             </div>
-          ))}
+          ) : (
+            scores.map((r, i) => (
+              <div
+                key={r.name}
+                className={
+                  'lb-row' +
+                  (i === 0
+                    ? ' top1'
+                    : i === 1
+                      ? ' top2'
+                      : i === 2
+                        ? ' top3'
+                        : '')
+                }
+              >
+                <div className="rk">#{String(r.rank).padStart(2, '0')}</div>
+                <div className="pl">
+                  {r.name}
+                  <div
+                    style={{
+                      fontSize: 10,
+                      color: 'var(--ink-faint)',
+                      letterSpacing: '0.1em',
+                    }}
+                  >
+                    {r.date}
+                  </div>
+                </div>
+                <div className="sc">{r.score.toLocaleString('es-ES')}</div>
+              </div>
+            ))
+          )}
         </div>
       </aside>
     </div>
