@@ -914,6 +914,59 @@ a {
   box-shadow: 0 0 14px 2px rgba(0, 245, 255, 0.55);
 }
 
+.cover-arkanoid {
+  background: linear-gradient(180deg, #050b14 0%, #071a22 55%, #00131a 100%);
+}
+.cover-arkanoid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* fila superior: pared de bloques intacta */
+    linear-gradient(var(--magenta), var(--magenta)) 8% 16% / 11% 12% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) 21% 16% / 11% 12% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) 34% 16% / 11% 12% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) 47% 16% / 11% 12% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) 60% 16% / 11% 12% no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) 73% 16% / 11% 12% no-repeat,
+    /* fila media: un bloque roto (hueco en 34%) */
+    linear-gradient(var(--yellow), var(--yellow)) 8% 30% / 11% 12% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 21% 30% / 11% 12% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 47% 30% / 11% 12% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 60% 30% / 11% 12% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 73% 30% / 11% 12% no-repeat,
+    /* fila inferior: pared intacta */ linear-gradient(var(--cyan), var(--cyan))
+      8% 44% / 11% 12% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 21% 44% / 11% 12% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 34% 44% / 11% 12% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 47% 44% / 11% 12% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 60% 44% / 11% 12% no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) 73% 44% / 11% 12% no-repeat,
+    /* paleta */ linear-gradient(var(--cyan), var(--cyan)) 41% 86% / 18% 4%
+      no-repeat;
+  image-rendering: pixelated;
+}
+.cover-arkanoid::before {
+  content: '';
+  position: absolute;
+  left: 38%;
+  top: 30%;
+  width: 5%;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    var(--cyan) 55%,
+    transparent 78%
+  );
+  box-shadow:
+    0 0 10px 2px var(--cyan),
+    -46px 46px 0 -3px rgba(0, 245, 255, 0.12),
+    -32px 32px 0 -3px rgba(0, 245, 255, 0.2),
+    -18px 18px 0 -3px rgba(0, 245, 255, 0.35);
+}
+
 /* ===== detail screen ===== */
 .av-detail {
   display: grid;
@@ -1164,6 +1217,7 @@ a {
   font-family: var(--pixel);
   font-size: 12px;
   text-align: center;
+  pointer-events: none;
 }
 .crt-bottom {
   display: flex;
