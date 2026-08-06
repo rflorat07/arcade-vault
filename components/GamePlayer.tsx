@@ -12,10 +12,12 @@ import { saveScore } from '@/lib/games/scores';
 import { useAuth } from '@/components/AuthProvider';
 import { createAsteroidsEngine } from '@/lib/games/asteroids-engine';
 import { createTetrisEngine } from '@/lib/games/tetris-engine';
+import { createArkanoidEngine } from '@/lib/games/arkanoid-engine';
 
 const ENGINES: Record<string, GameEngineFactory> = {
   asteroids: createAsteroidsEngine,
   tetris: createTetrisEngine,
+  arkanoid: createArkanoidEngine,
 };
 
 export function GamePlayer({

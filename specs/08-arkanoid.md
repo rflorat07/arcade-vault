@@ -1,6 +1,6 @@
 # SPEC 08 — Añadir ARKANOID al catálogo
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 06
 > **Date:** 2026-08-06
 > **Objective:** Portar el motor de `references/templates/started-games/04-arkanoid/game.js` a `lib/games/arkanoid-engine.ts`, registrarlo en `GamePlayer` y sembrarlo como juego nuevo `arkanoid` en el catálogo.
