@@ -37,11 +37,19 @@ Skills live in `.agents/skills/` and are exposed to Claude Code as symlinks unde
 
 `/spec` and `/spec-impl` come from https://github.com/Klerith/fernando-skills (`npx skills@latest add Klerith/fernando-skills`, tracked in `skills-lock.json`); `/spec-juego` is written for this repo. All three are `disable-model-invocation: true` — the user invokes them explicitly.
 
+Deciding **which** game to build next is a separate step from designing its spec — see `game-planner` under **Agents** below. `/spec-juego` designs the spec for the chosen slug, and `/spec-impl` implements it.
+
 Prefer these skills for planning and implementing new features rather than jumping straight to ad-hoc changes.
 
 ## Skills
 
 Always use `/frontend-design` to design the user interface.
+
+## Agents
+
+Subagents live in `.claude/agents/` (versioned, unlike the skills above which are symlinked from `.agents/skills/`):
+
+- **`game-planner`** (`.claude/agents/game-planner.md`) — decides **which** game to build next. Surveys the catalog (`references/implemented-games.md`, `supabase/migrations/20260805000000_games_and_scores.sql`) and the engines already registered in `ENGINES` (`components/GamePlayer.tsx`), scores candidates against a fit rubric (canvas 800×600, keyboard-only, single-number leaderboard score, short session, etc.), and prioritizes seeded catalog rows that have no engine yet over brand-new slugs. Keeps cross-session memory of what it has already recommended or discarded under `~/.claude/projects/-Users-rflorat-ClaudeCode-05-arcade-vault/memory/` so it doesn't re-litigate the same idea every session. It only recommends — never writes specs, code, or touches Supabase — and always ends by pointing at `/spec-juego <slug>` as the next step.
 
 ## Adding a playable game
 
