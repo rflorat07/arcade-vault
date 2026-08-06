@@ -13,11 +13,13 @@ import { useAuth } from '@/components/AuthProvider';
 import { createAsteroidsEngine } from '@/lib/games/asteroids-engine';
 import { createTetrisEngine } from '@/lib/games/tetris-engine';
 import { createArkanoidEngine } from '@/lib/games/arkanoid-engine';
+import { createSerpentinaEngine } from '@/lib/games/serpentina-engine';
 
 const ENGINES: Record<string, GameEngineFactory> = {
   asteroids: createAsteroidsEngine,
   tetris: createTetrisEngine,
   arkanoid: createArkanoidEngine,
+  serpentina: createSerpentinaEngine,
 };
 
 export function GamePlayer({
